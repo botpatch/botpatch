@@ -14,7 +14,7 @@ Each answer is read against the vendor's or project's own sources (code at a rel
 
 **Claude Code:**
 ```bash
-claude mcp add --transport http botpatch [https://botpatch.ai/mcp](https://botpatch.ai/mcp)
+claude mcp add --transport http botpatch https://botpatch.ai/mcp
 ```
 
 **Cursor, VS Code, or Windsurf (`mcp.json`):**
