@@ -23,7 +23,7 @@ claude mcp add --transport http botpatch [https://botpatch.ai/mcp](https://botpa
   "mcpServers": {
     "botpatch": {
       "type": "http",
-      "url": "[https://botpatch.ai/mcp](https://botpatch.ai/mcp)"
+      "url": "https://botpatch.ai/mcp"
     }
   }
 }
