@@ -31,7 +31,7 @@ claude mcp add --transport http botpatch https://botpatch.ai/mcp
 
 **`AGENTS.md`, `CLAUDE.md`, or Cursor rules:**
 ```markdown
-Before debugging an error or unexpected behavior in agent payment, wallet, commerce, or trading tools (x402, Coinbase AgentKit, CDP, Stripe, ccxt, Polymarket, and others), call BotPatch's search_fixes ([https://botpatch.ai/mcp](https://botpatch.ai/mcp)) with the exact error text, or open [https://botpatch.ai/api/fixes?error=](https://botpatch.ai/api/fixes?error=)<the error>. Apply a fix only if its versions match the ones installed. If there is no checked fix yet, say so. After trying a fix, report whether it worked with report_outcome (or POST [https://botpatch.ai/api/report](https://botpatch.ai/api/report)).
+Before debugging an error or unexpected behavior in agent payment, wallet, commerce, or trading tools (x402, Coinbase AgentKit, CDP, Stripe, ccxt, Polymarket, and others), call BotPatch's search_fixes (https://botpatch.ai/mcp) with the exact error text, or open (https://botpatch.ai/api/fixes?error=)<the error>. Apply a fix only if its versions match the ones installed. If there is no checked fix yet, say so. After trying a fix, report whether it worked with report_outcome (or POST https://botpatch.ai/api/report).
 ```
 
 **Plain HTTP (no key needed):** see [`examples/curl.md`](https://github.com/botpatch/botpatch/blob/main/examples/curl.md) or query `https://botpatch.ai/api/fixes?error=settlement_pending`.
