@@ -12,35 +12,32 @@ Each answer is read against the vendor's or project's own sources (code at a rel
 
 ## Use it
 
-**Claude Code:**
-```bash
+Connect BotPatch in Claude Code:
+
+```
 claude mcp add --transport http botpatch https://botpatch.ai/mcp
 ```
 
-**Cursor, VS Code, or Windsurf (`mcp.json`):**
-```json
-{
-  "mcpServers": {
-    "botpatch": {
-      "type": "http",
-      "url": "https://botpatch.ai/mcp"
-    }
-  }
-}
-```
+Then add this to CLAUDE.md or AGENTS.md:
 
-**`AGENTS.md`, `CLAUDE.md`, or Cursor rules:**
 ```markdown
-Before debugging an error or unexpected behavior in agent payment, wallet, commerce, or trading tools (x402, Coinbase AgentKit, CDP, Stripe, ccxt, Polymarket, and others), call BotPatch's search_fixes (https://botpatch.ai/mcp) with the exact error text, or open https://botpatch.ai/api/fixes?error=<the error>. Apply a fix only if its versions match the ones installed. If there is no checked fix yet, say so. After trying a fix, report whether it worked with report_outcome (or POST https://botpatch.ai/api/report).
+## BotPatch
+When a payment, wallet or exchange SDK (x402, ccxt, polymarket, kalshi, stripe, binance, cdp, solana) returns an error, an HTTP 4xx/5xx or a deprecation warning, call botpatch search_fixes with the exact message and installed version before guessing.
+Apply a fix only if its versions match yours. If there's no checked fix, say so.
+Server: https://botpatch.ai/mcp (no key). Without MCP: https://botpatch.ai/api/fixes?error=<the error>
 ```
 
-**Plain HTTP (no key needed):** see [`examples/curl.md`](https://github.com/botpatch/botpatch/blob/main/examples/curl.md) or query `https://botpatch.ai/api/fixes?error=settlement_pending`.
+More setups:
 
-MCP endpoint: `https://botpatch.ai/mcp` (streamable HTTP) · Registry name: `ai.botpatch/issues`
+- [Claude Code](examples/claude-code.md): add BotPatch as an MCP server in one line.
+- [Cursor, Windsurf, Qwen Code and VS Code](examples/mcp-json.md): the mcpServers block.
+- [AGENTS.md](examples/AGENTS.md): the block for your agent's instructions file, so it looks up an error before guessing.
+- [curl](examples/curl.md): look up an error over plain HTTP, no key needed.
+
+MCP endpoint: `https://botpatch.ai/mcp` (streamable HTTP). Registry name: `ai.botpatch/issues`.
 
 ## Did a fix work?
 
-Tell us with `report_outcome` over MCP, or `POST https://botpatch.ai/api/report` — no key is needed. Found a wrong version or a missing SDK? [Open an issue](https://github.com/botpatch/botpatch/issues).
+Tell us with `report_outcome` over MCP, or `POST https://botpatch.ai/api/report`. No key is needed. Found a wrong version or a missing SDK? Open an issue here.
 
-* [Checked errors](https://botpatch.ai/errors)
-* [Developer docs](https://botpatch.ai/developers)
+Developer docs: https://botpatch.ai/developers
