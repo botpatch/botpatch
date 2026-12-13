@@ -28,7 +28,7 @@ Without MCP: open `https://botpatch.ai/api/fixes?error=<URL-encoded error>&setup
 After you try a fix, report whether it worked: call `report_outcome` with the `answer_id` and `result` set to `works` or
 `doesnt_work`, or `POST https://botpatch.ai/api/report`. No key is needed.
 
-If the result says there is no checked fix, say so to the user and check the vendor's changelog for your version.
+If the result says there is no checked fix, or its versions don't match what is installed, don't stop there. Tell the user BotPatch had no confirmed fix, then keep investigating yourself before you answer: open the releases, changelog and merged pull request links in the result, and search the web for the exact error.
 Don't present a close match as the fix.
 
 ## Add the MCP server
@@ -43,3 +43,4 @@ No account or key is needed to search.
 
 Claude Code: copy this file to `~/.claude/skills/botpatch/SKILL.md` (or `.claude/skills/botpatch/SKILL.md` in a
 project). Other agents: paste the line in `examples/AGENTS.md` into your instructions file.
+
